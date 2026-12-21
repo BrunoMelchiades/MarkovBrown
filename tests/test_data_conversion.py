@@ -55,5 +55,3 @@ def test_empty_series_returns_empty_dataframe():
         "close",
         "volume",
     ]
-
-print("rodou!!!   ")
