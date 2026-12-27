@@ -1,7 +1,5 @@
 import math
-from datetime import UTC, datetime
-
-from typing import Any, cast
+from datetime import UTC
 
 from markovbrown.data.models import Candle, OHLCVSeries
 
