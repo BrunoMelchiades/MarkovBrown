@@ -1,5 +1,5 @@
 import math
-from datetime import UTC
+from datetime import UTC, datetime
 
 from markovbrown.data.models import Candle, OHLCVSeries
 
@@ -27,7 +27,7 @@ def validate_ohlcv(series: OHLCVSeries) -> OHLCVSeries:
     normalized_candles = []
 
     for candle in series.candles:
-        if ((candle.timestamp.tzinfo is None) or (candle.timestamp.utcoffset() is not None)):
+        if ((candle.timestamp.tzinfo is None) or (candle.timestamp.utcoffset() is None)):
             raise ValueError(
                 "Candle timestamps must be timezone-aware."
             )
@@ -80,7 +80,7 @@ def validate_ohlcv(series: OHLCVSeries) -> OHLCVSeries:
 
     normalized_candles.sort(key=lambda candle: candle.timestamp)
 
-    unique_candles = {}
+    unique_candles: dict[datetime, Candle]= {}
 
     for candle in normalized_candles:
         existing = unique_candles.get(candle.timestamp)

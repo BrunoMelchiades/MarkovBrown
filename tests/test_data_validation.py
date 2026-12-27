@@ -109,17 +109,6 @@ def test_naive_timestamps_are_rejected():
         validate_ohlcv(make_series([candle]))
 
 
-def test_timestamp_have_no_timezone():
-    no_timezone_timestamp = datetime(
-        2026, 1, 1, 10, 0, tzinfo=None
-    )
-
-    candle = make_candle(no_timezone_timestamp)
-
-    with pytest.raises(ValueError, match="Candle timestamps must be timezone-aware."):
-        validate_ohlcv(make_series([candle]))
-
-
 def test_timestamps_are_normalized_to_utc():
     local_timestamp = datetime(
         2026, 1, 1, 10, 0,
