@@ -27,7 +27,7 @@ def validate_ohlcv(series: OHLCVSeries) -> OHLCVSeries:
     normalized_candles = []
 
     for candle in series.candles:
-        if (candle.timestamp.tzinfo is None) and (candle.timestamp.utcoffset is not None):
+        if ((candle.timestamp.tzinfo is None) or (candle.timestamp.utcoffset() is not None)):
             raise ValueError(
                 "Candle timestamps must be timezone-aware."
             )
