@@ -1,7 +1,10 @@
 import math
-from datetime import UTC
+from datetime import UTC, datetime
 
 from markovbrown.data.models import Candle, OHLCVSeries
+
+
+unique_candles: dict[datetime, Candle] = {}
 
 
 def validate_ohlcv(series: OHLCVSeries) -> OHLCVSeries:

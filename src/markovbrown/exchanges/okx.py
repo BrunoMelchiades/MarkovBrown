@@ -1,6 +1,7 @@
 from datetime import UTC, datetime
 
 import ccxt
+from typing import Any, cast
 
 from markovbrown.config.settings import OKXSettings
 from markovbrown.data.models import Candle, OHLCVSeries
@@ -24,11 +25,11 @@ class OKXAdapter:
         if settings.demo:
             self._exchange.set_sandbox_mode(True)
 
-    def load_markets(self) -> dict:
-        return self._exchange.load_markets()
+    def load_markets(self) -> dict[str, Any]:
+        return cast(dict[str, Any], self._exchange.load_markets())
 
-    def fetch_ticker(self, symbol: str) -> dict:
-        return self._exchange.fetch_ticker(symbol)
+    def fetch_ticker(self, symbol: str) -> dict[str, Any]:
+        return cast(dict[str, Any], self._exchange.fetch_ticker(symbol))
 
     
     def fetch_ohlcv(
