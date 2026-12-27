@@ -1,7 +1,7 @@
 from datetime import UTC, datetime
 from typing import Any, cast
 
-import ccxt
+import ccxt # type: ignore[import-untyped]
 
 from markovbrown.config.settings import OKXSettings
 from markovbrown.data.models import Candle, OHLCVSeries
