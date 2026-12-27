@@ -1,13 +1,13 @@
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
-from markovbrown.data.models import Candle, OHLCVSeries
 from markovbrown.data.conversion import candles_to_dataframe
+from markovbrown.data.models import Candle, OHLCVSeries
 
 
 def test_candles_to_dataframe():
     candle = Candle(
-        timestamp=datetime(2026, 1, 1, tzinfo=timezone.utc),
+        timestamp=datetime(2026, 1, 1, tzinfo=UTC),
         open=100.0,
         high=110.0,
         low=95.0,

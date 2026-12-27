@@ -1,5 +1,5 @@
 import math
-from datetime import timezone
+from datetime import UTC
 
 from markovbrown.data.models import Candle, OHLCVSeries
 
@@ -32,7 +32,7 @@ def validate_ohlcv(series: OHLCVSeries) -> OHLCVSeries:
                 "Candle timestamps must be timezone-aware."
             )
 
-        timestamp = candle.timestamp.astimezone(timezone.utc)
+        timestamp = candle.timestamp.astimezone(UTC)
 
         values = (
             candle.open,

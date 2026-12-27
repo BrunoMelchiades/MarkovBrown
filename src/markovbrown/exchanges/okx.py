@@ -1,7 +1,9 @@
+from datetime import UTC, datetime
+
 import ccxt
-from datetime import datetime, timezone
-from markovbrown.data.models import Candle, OHLCVSeries
+
 from markovbrown.config.settings import OKXSettings
+from markovbrown.data.models import Candle, OHLCVSeries
 
 
 class OKXAdapter:
@@ -47,7 +49,7 @@ class OKXAdapter:
                 Candle(
                     timestamp=datetime.fromtimestamp(
                         row[0] / 1000,
-                        tz=timezone.utc,
+                        tz=UTC,
                     ),
                     open=float(row[1]),
                     high=float(row[2]),

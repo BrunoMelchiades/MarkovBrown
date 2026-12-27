@@ -1,4 +1,4 @@
-from datetime import datetime, timezone, timedelta
+from datetime import UTC, datetime, timedelta, timezone
 
 import pytest
 
@@ -28,11 +28,11 @@ def make_series(candles):
 
 def test_candles_are_sorted_chronologically():
     first = make_candle(
-        datetime(2026, 1, 1, 10, 0, tzinfo=timezone.utc)
+        datetime(2026, 1, 1, 10, 0, tzinfo=UTC)
     )
 
     second = make_candle(
-        datetime(2026, 1, 1, 10, 1, tzinfo=timezone.utc)
+        datetime(2026, 1, 1, 10, 1, tzinfo=UTC)
     )
 
     result = validate_ohlcv(make_series([second, first]))
@@ -42,7 +42,7 @@ def test_candles_are_sorted_chronologically():
 
 def test_exact_duplicates_are_removed():
     candle = make_candle(
-        datetime(2026, 1, 1, tzinfo=timezone.utc)
+        datetime(2026, 1, 1, tzinfo=UTC)
     )
 
     result = validate_ohlcv(make_series([candle, candle]))
@@ -51,7 +51,7 @@ def test_exact_duplicates_are_removed():
 
 
 def test_conflicting_duplicates_are_rejected():
-    timestamp = datetime(2026, 1, 1, tzinfo=timezone.utc)
+    timestamp = datetime(2026, 1, 1, tzinfo=UTC)
 
     first = make_candle(timestamp, close=105.0)
     second = make_candle(timestamp, close=106.0)
@@ -62,7 +62,7 @@ def test_conflicting_duplicates_are_rejected():
 
 def test_negative_volume_is_rejected():
     candle = Candle(
-        timestamp=datetime(2026, 1, 1, tzinfo=timezone.utc),
+        timestamp=datetime(2026, 1, 1, tzinfo=UTC),
         open=100.0,
         high=110.0,
         low=95.0,
@@ -76,7 +76,7 @@ def test_negative_volume_is_rejected():
 
 def test_inconsistent_high_is_rejected():
     candle = Candle(
-        timestamp=datetime(2026, 1, 1, tzinfo=timezone.utc),
+        timestamp=datetime(2026, 1, 1, tzinfo=UTC),
         open=100.0,
         high=103.0,
         low=95.0,
@@ -90,7 +90,7 @@ def test_inconsistent_high_is_rejected():
 
 def test_non_finite_values_are_rejected():
     candle = Candle(
-        timestamp=datetime(2026, 1, 1, tzinfo=timezone.utc),
+        timestamp=datetime(2026, 1, 1, tzinfo=UTC),
         open=100.0,
         high=110.0,
         low=95.0,

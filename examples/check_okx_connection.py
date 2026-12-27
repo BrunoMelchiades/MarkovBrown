@@ -1,7 +1,8 @@
 from markovbrown.config.settings import OKXSettings
-from markovbrown.exchanges.okx import OKXAdapter
-from markovbrown.data.validation import validate_ohlcv
 from markovbrown.data.conversion import candles_to_dataframe
+from markovbrown.data.validation import validate_ohlcv
+from markovbrown.exchanges.okx import OKXAdapter
+
 
 def main():
     settings = OKXSettings.from_env()
