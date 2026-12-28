@@ -1,10 +1,11 @@
 from datetime import UTC, datetime
 from typing import Any, cast
 
-import ccxt # type: ignore[import-untyped]
+import ccxt  # type: ignore[import-untyped]
 
 from markovbrown.config.settings import OKXSettings
 from markovbrown.data.models import Candle, OHLCVSeries
+from markovbrown.data.validation import validate_ohlcv
 
 
 class OKXAdapter:
@@ -31,43 +32,43 @@ class OKXAdapter:
     def fetch_ticker(self, symbol: str) -> dict[str, Any]:
         return cast(dict[str, Any], self._exchange.fetch_ticker(symbol))
 
-    
     def fetch_ohlcv(
         self,
         symbol: str,
         timeframe: str = "1m",
         limit: int = 100,
     ) -> OHLCVSeries:
-            """Fetch OHLCV data from OKX."""
+        """Fetch OHLCV data from OKX."""
 
-            rows = self._exchange.fetch_ohlcv(
-                symbol,
-                timeframe=timeframe,
-                limit=limit,
+        rows = self._exchange.fetch_ohlcv(
+            symbol,
+            timeframe=timeframe,
+            limit=limit,
+        )
+
+        candles = tuple(
+            Candle(
+                timestamp=datetime.fromtimestamp(
+                    row[0] / 1000,
+                    tz=UTC,
+                ),
+                open=float(row[1]),
+                high=float(row[2]),
+                low=float(row[3]),
+                close=float(row[4]),
+                volume=float(row[5]),
             )
+            for row in rows
+        )
 
-            candles = tuple(
-                Candle(
-                    timestamp=datetime.fromtimestamp(
-                        row[0] / 1000,
-                        tz=UTC,
-                    ),
-                    open=float(row[1]),
-                    high=float(row[2]),
-                    low=float(row[3]),
-                    close=float(row[4]),
-                    volume=float(row[5]),
-                )
-                for row in rows
-            )
+        series = OHLCVSeries(
+            exchange="okx",
+            symbol=symbol,
+            timeframe=timeframe,
+            candles=candles,
+        )
 
-            return OHLCVSeries(
-                exchange="okx",
-                symbol=symbol,
-                timeframe=timeframe,
-                candles=candles,
-            )
-
+        return validate_ohlcv(series)
 
     def close(self) -> None:
         self._exchange.close()
