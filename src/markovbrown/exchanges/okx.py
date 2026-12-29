@@ -46,6 +46,13 @@ class OKXAdapter:
             limit=limit,
         )
 
+        for index, row in enumerate(rows):
+            if len(row) != 6:
+                raise ValueError(
+                    f"Invalid OHLCV row at index {index}: "
+                    f"expected 6 values, got {len(row)}."
+                )
+
         candles = tuple(
             Candle(
                 timestamp=datetime.fromtimestamp(
